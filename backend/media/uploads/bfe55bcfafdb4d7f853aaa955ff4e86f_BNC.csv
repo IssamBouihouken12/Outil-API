@@ -1,0 +1,213 @@
+GetLoyaltyAccounts API;"Loyalty programs can help financial institution to increase their volume of card transaction because it builds a profitable relationship between the financial institutions and their customers. By using its card for shopping the customers can earn points that he can redeem later for gifts, miles, discounts, cash-back, coupons, etc…
+
+In loyalty programs, for each dollar amount spent, the cardholder can earn a number of points. He can for instance use those points as credit against future purchases.
+
+This web service was introduced to help customers as well as agent to display all the loyalty accounts linked to a given card. It also helps checking their loyalty account balance. The response will include for reach loyalty account, the name of the subscribed loyalty program, the number of outstanding points in the account, and some more details.
+
+Needless to mention that, the loyalty balance takes into consideration the earned points and also the redeemed ones.";API;Done;POST;"Validate the fields returmed in response against the UI
+Screen Path: PowerCARD-Issuer - Loyalty - Loyalty account --> Identification, Balance and Loyalty transaction";"{
+    ""requestInfo"": {
+        ""requestDate"": ""2003-09-12"",
+        ""requestUID"": ""kdbe3654-4gb5-2534-gj78-dc34v87m21f1"",
+        ""userID"": ""hawai""
+    },
+    ""bankCode"": ""BNC001"",
+    ""clientCode"": ""111111111111111656859820"" 
+    
+    
+}";"{
+    ""responseInfo"": {
+        ""responseUID"": ""8klj021a-4b5c-4552-9928-0987f6a4bd22"",
+        ""resultID"": ""ProceedWithSuccess"",
+        ""errorCode"": ""00000"",
+        ""errorDescription"": ""SUCCESS""
+    },
+    ""loyaltyAccounts"": [
+        {
+            ""bankCode"": ""BNC001"",
+            ""branchCode"": ""000001"",
+            ""currencyCode"": ""124"",
+            ""clientCode"": ""111111111111111765456896"",
+            ""loyaltyAccountNbr"": ""02371556193"",
+            ""loyaltyProgramId"": ""000011"",
+            ""catalogLoyaltyProduct"": ""LOYERE"",
+            ""catalogLoyaltyProductVersion"": ""3"",
+            ""accountOwnerType"": ""SA"",
+            ""accountOwnerId"": ""138714361"",
+            ""balancePoint"": ""0"",
+            ""accruedPoints"": ""0"",
+            ""status"": ""C""
+        },
+        {
+            ""bankCode"": ""BNC001"",
+            ""branchCode"": ""000001"",
+            ""currencyCode"": ""124"",
+            ""clientCode"": ""111111111111111247336026"",
+            ""loyaltyAccountNbr"": ""02171096193"",
+            ""loyaltyProgramId"": ""000009"",
+            ""catalogLoyaltyProduct"": ""LOYCRE"",
+            ""catalogLoyaltyProductVersion"": ""6"",
+            ""accountOwnerType"": ""SA"",
+            ""accountOwnerId"": ""034526531"",
+            ""balancePoint"": ""1655"",
+            ""accruedPoints"": ""0"",
+            ""lastTransactionDate"": ""2027-12-01T00:00:00"",
+            ""lastRedemptionDate"": ""2027-12-01T00:00:00"",
+            ""status"": ""N""
+        }
+    ],
+    ""loyaltyAccountsLength"": 2
+}";"Corporate
+Corporate Financial account
+Financial account client
+Loyalty product
+Loyalty account
+Loyalty transaction (optional)"
+CaptureLoyaltyAdjustment API;"Loyalty programs can help financial institution to increase their volume of card transaction because it builds a profitable relationship between the financial institutions and their customers. By using its card for shopping the customers can earn points that he can redeem later for gifts, miles, discounts, cash-back, coupons, etc…
+
+Capture loyalty adjustment web service enables customers, agents or any third party for manual capture of loyalty point's exceptional debit and credit transaction linked to valid loyalty programs. This is used mainly to capture adjustments of Loyalty account points' balances.
+
+PowerCARD allows the capture of manual transaction (Credit / Debit) and is posted to the respective loyalty account in real time after validating the request.
+
+The system run some controls on the input data and may reject the operation in case of any data inconsistency.";API;Done;POST;"Validate the fields returmed in response against the UI
+Screen Path: PowerCARD-Issuer - Loyalty - Loyalty account --> Identification, Balance and Loyalty transaction.
+New transaction to be captured and displayed in the Loyalty transaction screen and balace should be impacted in the Balance screen.";"{
+    ""requestInfo"": {
+        ""requestDate"": ""2007-12-23T19:46:13.419Z"",
+        ""requestUID"": ""7bf4j00987-3e5v-4z18-aa13-9081b488823a"",
+        ""userID"": ""hanijay""
+    },
+    ""bankCode"": ""BNC001"",
+    ""accountOwnerType"": ""SA"",
+    ""accountOwnerId"": ""987654390"",
+    ""loyaltyProgramId"": ""000009"",
+    ""loyaltyAccountNbr"": ""03987138970"",
+    ""pointValue"": ""1250"",
+    ""transactionSign"": ""D"",
+    ""transactionCode"": ""83"",
+    ""reasonCode"": ""12""
+}";"{
+    ""responseInfo"": {
+        ""responseUID"": ""61s20816-h643-0000-aa1e-47629a53b8f5"",
+        ""resultID"": ""ProceedWithSuccess"",
+        ""errorCode"": ""00000"",
+        ""errorDescription"": ""SUCCESS""
+    },
+    ""loyaltyAccount"": {
+        ""bankCode"": ""BNC001"",
+        ""branchCode"": ""000001"",
+        ""currencyCode"": ""124"",
+        ""clientCode"": ""11111111111111189734624"",
+        ""loyaltyAccountNbr"": ""90834520900"",
+        ""loyaltyProgramId"": ""000009"",
+        ""catalogLoyaltyProduct"": ""LOYCRE"",
+        ""catalogLoyaltyProductVersion"": ""1"",
+        ""accountOwnerType"": ""SA"",
+        ""accountOwnerId"": ""09876578909"",
+        ""balancePoint"": ""405"",
+        ""accruedPoints"": ""0"",
+        ""lastTransactionDate"": ""2028-01-01T00:00:00"",
+        ""lastRedemptionDate"": ""2027-12-01T00:00:00"",
+        ""status"": ""N""
+    }
+}";"Corporate
+Corporate Financial account
+Financial account client
+Loyalty product
+Loyalty account
+"
+CaptureLoyaltyCashback API;"Loyalty programs can help financial institution to increase their volume of card transaction because it builds a profitable relationship between the financial institutions and their customers. By using its card for shopping the customers can earn points that he can redeem later for gifts, miles, discounts, cash-back, coupons, etc…
+
+Capture Loyalty cashback web service enables customers, agents or any third party to convert specified number of points to amount value according to Value Point / Amount and currency defined in the Loyalty product catalogue.";API;Done;POST;"Validate the fields returmed in response against the UI
+Screen Path: PowerCARD-Issuer - Loyalty - Loyalty account --> Identification, Balance and Loyalty transaction.
+New cash back transaction to be captured and displayed in the Loyalty transaction screen and balace should be impacted in the Balance screen.
+New credit transaction to be posted in Financial account - Account transaction and Financial account balance to be impacted in real time.";"{
+    ""requestInfo"": {
+        ""requestDate"": ""1949-09-12T19:46:13.419Z"",
+        ""requestUID"": ""z1234f1a-8ii8-0ccd-b8ba-93jj9f3cdf74"",
+        ""userID"": ""lhay""
+    },
+    ""bankCode"": ""BNC001"",
+    ""accountOwnerType"": ""SA"",
+    ""accountOwnerId"": ""098765432"",
+    ""loyaltyProgramId"": ""000001"",
+    ""loyaltyAccountNbr"": ""14679209293"",
+    ""pointsValue"": ""20""
+}";"{
+    ""responseInfo"": {
+        ""responseUID"": ""5pp15035-b6c3-4704-a85e-5647382910f2"",
+        ""resultID"": ""ProceedWithSuccess"",
+        ""errorCode"": ""00000"",
+        ""errorDescription"": ""SUCCESS""
+    },
+    ""loyaltyAccount"": {
+        ""bankCode"": ""BNC001"",
+        ""branchCode"": ""000001"",
+        ""currencyCode"": ""124"",
+        ""clientCode"": ""111111111111111316099817"",
+        ""loyaltyAccountNbr"": ""21436587091"",
+        ""loyaltyProgramId"": ""000001"",
+        ""catalogLoyaltyProduct"": ""LOYTST"",
+        ""catalogLoyaltyProductVersion"": ""1"",
+        ""accountOwnerType"": ""SA"",
+        ""accountOwnerId"": ""090161777"",
+        ""balancePoint"": ""-21020"",
+        ""accruedPoints"": ""0"",
+        ""lastTransactionDate"": ""2020-11-07T00:00:00"",
+        ""lastRedemptionDate"": ""2028-01-01T00:00:00"",
+        ""status"": ""N""
+    }
+}";"Corporate
+Corporate Financial account
+Financial account client
+Loyalty product
+Loyalty account
+"
+CreateLoyaltyAccount API;"Loyalty programs can help financial institution to increase their volume of card transaction because it builds a profitable relationship between the financial institutions and their customers. By using its card for shopping the customers can earn points that he can redeem later for gifts, miles, discounts, cash-back, coupons, etc…
+
+For any customer to whom the financial institution is aiming to create a loyalty account, users can use this web service to proceed with first the creation, then the linking of the loyalty account to that customer.
+
+The service requires to specify the loyalty program subscribed by the customer. As soon as the account is created in the system, and customers making purchases, the customer will start collecting loyalty points based on the setup of the chosen loyalty program.";API;Done;POST;"Validate the fields returmed in response against the UI
+Screen Path: PowerCARD-Issuer - Loyalty - Loyalty account --> Identification
+";"{
+    ""requestInfo"": {
+        ""requestDate"": ""2022-10-14T19:57:22.439Z"",
+        ""requestUID"": ""6k34a2d7-afeb-49b2-bc8a-4fe160923487"",
+        ""userID"": ""ponjay""
+    },
+    ""bankCode"": ""BNC001"",
+    ""clientCode"": ""0000222213425678"",
+    ""accountOwnerType"": ""SA"",
+    ""accountOwnerId"": ""024297675"",
+    ""catalogLoyaltyProduct"": ""LOYCRE"",
+    ""catalogLoyaltyProductVersion"": ""1""
+}";"{
+    ""responseInfo"": {
+        ""responseUID"": ""2639bb3d-rt15-456x-m186-1d89351966af"",
+        ""resultID"": ""ProceedWithSuccess"",
+        ""errorCode"": ""00000"",
+        ""errorDescription"": ""SUCCESS""
+    },
+    ""loyaltyAccount"": {
+        ""bankCode"": ""BNC001"",
+        ""branchCode"": ""000001"",
+        ""currencyCode"": ""124"",
+        ""clientCode"": ""0001111111111726"",
+        ""loyaltyAccountNbr"": ""9872160092"",
+        ""loyaltyProgramId"": ""000009"",
+        ""catalogLoyaltyProduct"": ""LOYCRE"",
+        ""catalogLoyaltyProductVersion"": ""1"",
+        ""accountOwnerType"": ""SA"",
+        ""accountOwnerId"": ""999276316"",
+        ""balancePoint"": ""0"",
+        ""accruedPoints"": ""0"",
+        ""status"": ""N""
+    }
+}";"Corporate
+Corporate Financial account
+Financial account client
+Loyalty product
+"
+"""host"": ""127.0.0.1""";;;;;;;;
+"""port"": ""8089""";;;;;;;;
+"""path"": ""/greeting""";;;;;;;;

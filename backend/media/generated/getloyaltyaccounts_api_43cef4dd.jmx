@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Mock API Test Plan" enabled="true">
+      <stringProp name="TestPlan.comments"/>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"/>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"/>
+        <stringProp name="ThreadGroup.delay"/>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="GetLoyaltyAccounts API" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:v1=&quot;http://v1.ws.provider.acp.com/&quot;&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;v1:GetLoyaltyAccountsAPI&gt;
+      &lt;arg0&gt;
+        &lt;KeyValues&gt;
+          &lt;Key&gt;DATA&lt;/Key&gt;
+          &lt;Data&gt;n&lt;/Data&gt;
+          &lt;Type&gt;&lt;/Type&gt;
+        &lt;/KeyValues&gt;
+        &lt;RequestInfo&gt;
+          &lt;RequestUID&gt;kdbe3654-4gb5-2534-gj78-dc34v87m21f1&lt;/RequestUID&gt;
+          &lt;UserID&gt;hawai&lt;/UserID&gt;
+          &lt;RequestDate&gt;2003-09-12&lt;/RequestDate&gt;
+        &lt;/RequestInfo&gt;
+        &lt;BankCode&gt;BNC001&lt;/BankCode&gt;
+        &lt;ClientCode&gt;111111111111111656859820&lt;/ClientCode&gt;
+        &lt;AccountOwnerType&gt;&lt;/AccountOwnerType&gt;
+        &lt;AccountOwnerId&gt;&lt;/AccountOwnerId&gt;
+        &lt;CatalogLoyaltyProduct&gt;&lt;/CatalogLoyaltyProduct&gt;
+        &lt;CatalogLoyaltyProductVersion&gt;&lt;/CatalogLoyaltyProductVersion&gt;
+      &lt;/arg0&gt;
+    &lt;/v1:GetLoyaltyAccountsAPI&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+          <stringProp name="HTTPSampler.port">8089</stringProp>
+          <!-- valeur manquante : protocol -->
+          <stringProp name="HTTPSampler.protocol"/>
+          <!-- valeur manquante : contentEncoding -->
+          <stringProp name="HTTPSampler.contentEncoding"/>
+          <stringProp name="HTTPSampler.path">/greeting</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CaptureLoyaltyAdjustment API" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:v1=&quot;http://v1.ws.provider.acp.com/&quot;&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;v1:CaptureLoyaltyAdjustmentAPI&gt;
+      &lt;arg0&gt;
+        &lt;KeyValues&gt;
+          &lt;Key&gt;DATA&lt;/Key&gt;
+          &lt;Data&gt;n&lt;/Data&gt;
+          &lt;Type&gt;&lt;/Type&gt;
+        &lt;/KeyValues&gt;
+        &lt;RequestInfo&gt;
+          &lt;RequestUID&gt;7bf4j00987-3e5v-4z18-aa13-9081b488823a&lt;/RequestUID&gt;
+          &lt;UserID&gt;hanijay&lt;/UserID&gt;
+          &lt;RequestDate&gt;2007-12-23T19:46:13.419Z&lt;/RequestDate&gt;
+        &lt;/RequestInfo&gt;
+        &lt;BankCode&gt;BNC001&lt;/BankCode&gt;
+        &lt;ClientCode&gt;&lt;/ClientCode&gt;
+        &lt;AccountOwnerType&gt;SA&lt;/AccountOwnerType&gt;
+        &lt;AccountOwnerId&gt;987654390&lt;/AccountOwnerId&gt;
+        &lt;CatalogLoyaltyProduct&gt;&lt;/CatalogLoyaltyProduct&gt;
+        &lt;CatalogLoyaltyProductVersion&gt;&lt;/CatalogLoyaltyProductVersion&gt;
+      &lt;/arg0&gt;
+    &lt;/v1:CaptureLoyaltyAdjustmentAPI&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+          <stringProp name="HTTPSampler.port">8089</stringProp>
+          <!-- valeur manquante : protocol -->
+          <stringProp name="HTTPSampler.protocol"/>
+          <!-- valeur manquante : contentEncoding -->
+          <stringProp name="HTTPSampler.contentEncoding"/>
+          <stringProp name="HTTPSampler.path">/greeting</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CaptureLoyaltyCashback API" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:v1=&quot;http://v1.ws.provider.acp.com/&quot;&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;v1:CaptureLoyaltyCashbackAPI&gt;
+      &lt;arg0&gt;
+        &lt;KeyValues&gt;
+          &lt;Key&gt;DATA&lt;/Key&gt;
+          &lt;Data&gt;n&lt;/Data&gt;
+          &lt;Type&gt;&lt;/Type&gt;
+        &lt;/KeyValues&gt;
+        &lt;RequestInfo&gt;
+          &lt;RequestUID&gt;z1234f1a-8ii8-0ccd-b8ba-93jj9f3cdf74&lt;/RequestUID&gt;
+          &lt;UserID&gt;lhay&lt;/UserID&gt;
+          &lt;RequestDate&gt;1949-09-12T19:46:13.419Z&lt;/RequestDate&gt;
+        &lt;/RequestInfo&gt;
+        &lt;BankCode&gt;BNC001&lt;/BankCode&gt;
+        &lt;ClientCode&gt;&lt;/ClientCode&gt;
+        &lt;AccountOwnerType&gt;SA&lt;/AccountOwnerType&gt;
+        &lt;AccountOwnerId&gt;098765432&lt;/AccountOwnerId&gt;
+        &lt;CatalogLoyaltyProduct&gt;&lt;/CatalogLoyaltyProduct&gt;
+        &lt;CatalogLoyaltyProductVersion&gt;&lt;/CatalogLoyaltyProductVersion&gt;
+      &lt;/arg0&gt;
+    &lt;/v1:CaptureLoyaltyCashbackAPI&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+          <stringProp name="HTTPSampler.port">8089</stringProp>
+          <!-- valeur manquante : protocol -->
+          <stringProp name="HTTPSampler.protocol"/>
+          <!-- valeur manquante : contentEncoding -->
+          <stringProp name="HTTPSampler.contentEncoding"/>
+          <stringProp name="HTTPSampler.path">/greeting</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CreateLoyaltyAccount API" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot; xmlns:v1=&quot;http://v1.ws.provider.acp.com/&quot;&gt;
+  &lt;soapenv:Header/&gt;
+  &lt;soapenv:Body&gt;
+    &lt;v1:CreateLoyaltyAccountAPI&gt;
+      &lt;arg0&gt;
+        &lt;KeyValues&gt;
+          &lt;Key&gt;DATA&lt;/Key&gt;
+          &lt;Data&gt;n&lt;/Data&gt;
+          &lt;Type&gt;&lt;/Type&gt;
+        &lt;/KeyValues&gt;
+        &lt;RequestInfo&gt;
+          &lt;RequestUID&gt;6k34a2d7-afeb-49b2-bc8a-4fe160923487&lt;/RequestUID&gt;
+          &lt;UserID&gt;ponjay&lt;/UserID&gt;
+          &lt;RequestDate&gt;2022-10-14T19:57:22.439Z&lt;/RequestDate&gt;
+        &lt;/RequestInfo&gt;
+        &lt;BankCode&gt;BNC001&lt;/BankCode&gt;
+        &lt;ClientCode&gt;0000222213425678&lt;/ClientCode&gt;
+        &lt;AccountOwnerType&gt;SA&lt;/AccountOwnerType&gt;
+        &lt;AccountOwnerId&gt;024297675&lt;/AccountOwnerId&gt;
+        &lt;CatalogLoyaltyProduct&gt;LOYCRE&lt;/CatalogLoyaltyProduct&gt;
+        &lt;CatalogLoyaltyProductVersion&gt;1&lt;/CatalogLoyaltyProductVersion&gt;
+      &lt;/arg0&gt;
+    &lt;/v1:CreateLoyaltyAccountAPI&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">127.0.0.1</stringProp>
+          <stringProp name="HTTPSampler.port">8089</stringProp>
+          <!-- valeur manquante : protocol -->
+          <stringProp name="HTTPSampler.protocol"/>
+          <!-- valeur manquante : contentEncoding -->
+          <stringProp name="HTTPSampler.contentEncoding"/>
+          <stringProp name="HTTPSampler.path">/greeting</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">text/xml; charset=UTF-8</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>true</responseData>
+              <samplerData>true</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>true</responseHeaders>
+              <requestHeaders>true</requestHeaders>
+              <responseDataOnError>true</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"/>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

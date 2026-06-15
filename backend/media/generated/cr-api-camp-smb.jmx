@@ -1,0 +1,817 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Test Plan" enabled="true">
+      <stringProp name="TestPlan.comments"/>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.tearDown_on_shutdown">true</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" enabled="true">
+        <collectionProp name="Arguments.arguments"/>
+      </elementProp>
+      <stringProp name="TestPlan.user_define_classpath"/>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup guiclass="ThreadGroupGui" testclass="ThreadGroup" testname="Thread Group" enabled="true">
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" enabled="true">
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+          <stringProp name="LoopController.loops">1</stringProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.num_threads">1</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">1</stringProp>
+        <boolProp name="ThreadGroup.scheduler">false</boolProp>
+        <stringProp name="ThreadGroup.duration"/>
+        <stringProp name="ThreadGroup.delay"/>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+      </ThreadGroup>
+      <hashTree>
+        <JDBCDataSource guiclass="TestBeanGUI" testclass="JDBCDataSource" testname="JDBC Connection Configuration FGB" enabled="true">
+          <boolProp name="autocommit">true</boolProp>
+          <stringProp name="checkQuery"/>
+          <stringProp name="connectionAge">5000</stringProp>
+          <stringProp name="connectionProperties"/>
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="dbUrl">jdbc:oracle:thin:@//10.100.131.80:1580/pcard</stringProp>
+          <stringProp name="driver">oracle.jdbc.OracleDriver</stringProp>
+          <stringProp name="initQuery"/>
+          <boolProp name="keepAlive">true</boolProp>
+          <stringProp name="password">pcard001</stringProp>
+          <stringProp name="poolMax">0</stringProp>
+          <boolProp name="preinit">false</boolProp>
+          <stringProp name="timeout">10000</stringProp>
+          <stringProp name="transactionIsolation">DEFAULT</stringProp>
+          <stringProp name="trimInterval">60000</stringProp>
+          <stringProp name="username">PWCAUTO</stringProp>
+        </JDBCDataSource>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="TokenAuthentication" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{
+    &quot;requestinfo&quot;: {
+              &quot;requestUID&quot;: &quot;WSERVICE-RQID-0000-0000-$L_Random(10000000000,99999999999,)&quot;, 
+              &quot;requestDate&quot;: &quot;2028-02-05T00:00:00&quot;, 
+              &quot;userlD&quot;: &quot;1001&quot; 
+      },
+      &quot;userLanguage&quot;: &quot;en_US&quot;,
+      &quot;providerLogin&quot;: &quot;vijay&quot;,
+      &quot;providerPassword&quot;: &quot;$2a$10$/4/OiTRxOokJ4UJHSPoujOGuxMcH9fGq5546K/sIR011FRoEIL6RS&quot;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">10.80.16.10</stringProp>
+          <stringProp name="HTTPSampler.port">8469</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">/PowerCardConnectApi/jaxws/TokenAuthentication</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">tokenNumber</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.token</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers"/>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
+            <stringProp name="JSONPostProcessor.referenceNames">resultID</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.responseInfo.resultID</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">def resultID = vars.get(&quot;resultID&quot;)
+
+if (resultID == &quot;SystemError&quot;) {
+	prev.setSucessful(true)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CreateLoyaltyAccount/V3 - Scenario 1" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{
+      &quot;requestInfo&quot;: {
+    &quot;requestDate&quot;: &quot;2026-04-24T17:13:23.006Z&quot;,
+    &quot;requestUID&quot;: &quot;e416d82e-20ec-4ef1-acf5-25af5c05ba34&quot;,
+    &quot;userID&quot;: &quot;vijay&quot;
+  },
+    &quot;bankCode&quot;: &quot;BNC001&quot;,
+    &quot;clientCode&quot;: &quot;&quot;,
+    &quot;accountOwnerType&quot;: &quot;SA&quot;,
+    &quot;accountOwnerId&quot;: &quot;1000125757109213&quot;,
+    &quot;catalogLoyaltyProduct&quot;: &quot;LOYCRE&quot;,
+    &quot;catalogLoyaltyProductVersion&quot;: &quot;1&quot;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">10.80.16.10</stringProp>
+          <stringProp name="HTTPSampler.port">8469</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">/PowerCardConnectApi/jaxws/CreateLoyaltyAccount/V3</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${tokenNumber}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
+            <stringProp name="JSONPostProcessor.referenceNames">resultID</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.responseInfo.resultID</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">def resultID = vars.get(&quot;resultID&quot;)
+
+if (resultID == &quot;SystemError&quot;) {
+	prev.setSucessful(true)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 1 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code
+  FROM shadow_account
+ WHERE shadow_account_nbr = '1000125757109213'</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">createloyaltyaccountv3scenario1_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 1 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code, loyalty_account_nbr, catalogue_product, date_create
+  FROM loyalty_account
+ WHERE entity_id = '1000125757109213'
+1000125757109213</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">createloyaltyaccountv3scenario1_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree/>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CreateLoyaltyAccount/V3 - Scenario 2" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{
+      &quot;requestInfo&quot;: {
+    &quot;requestDate&quot;: &quot;2026-04-24T17:13:23.006Z&quot;,
+    &quot;requestUID&quot;: &quot;36e40d1e-5143-4d12-83d5-32f34301362a&quot;,
+    &quot;userID&quot;: &quot;vijay&quot;
+  },
+    &quot;bankCode&quot;: &quot;BNC001&quot;,
+    &quot;clientCode&quot;: &quot;000000000000000389114101&quot;,
+    &quot;accountOwnerType&quot;: &quot;SA&quot;,
+    &quot;accountOwnerId&quot;: &quot;1000125757109213&quot;,
+    &quot;catalogLoyaltyProduct&quot;: &quot;LOYCRE&quot;,
+    &quot;catalogLoyaltyProductVersion&quot;: &quot;1&quot;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">10.80.16.10</stringProp>
+          <stringProp name="HTTPSampler.port">8469</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">/PowerCardConnectApi/jaxws/CreateLoyaltyAccount/V3</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${tokenNumber}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
+            <stringProp name="JSONPostProcessor.referenceNames">resultID</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.responseInfo.resultID</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">def resultID = vars.get(&quot;resultID&quot;)
+
+if (resultID == &quot;SystemError&quot;) {
+	prev.setSucessful(true)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">clientCode</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.loyaltyAccount.clientCode</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">clientCode</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.loyaltyAccount.clientCode</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">loyaltyAccountNbr</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.loyaltyAccount.loyaltyAccountNbr</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor" enabled="true">
+            <stringProp name="JSONPostProcessor.referenceNames">catalogLoyaltyProduct</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.loyaltyAccount.catalogLoyaltyProduct</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 2 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code
+  FROM shadow_account
+ WHERE shadow_account_nbr = '1000125757109213'</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">client_code_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion" enabled="true">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">// ========================================================
+//  JSR223 Assertion - Compare API vs DB (Store as String)
+// ========================================================
+ 
+// Failure helper
+def fail = { msg -&gt;
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage(msg)
+    log.error(msg)
+}
+ 
+// --------------------------------------------------------
+// 2) API VALUES
+// --------------------------------------------------------
+//
+def apiClientCode = vars.get('clientCode')?.trim()
+ 
+// --------------------------------------------------------
+// 3) RAW DB VALUE
+// --------------------------------------------------------
+def raw = vars.get('client_code_DB')
+if (!raw) {
+    fail(&quot;La base de données ne retourne aucune valeur (client_code_DB est vide).&quot;)
+    return
+}
+ 
+raw = raw.trim()
+raw = raw.replaceAll(/^\[/, &quot;&quot;).replaceAll(/\]$/, &quot;&quot;)
+raw = raw.replaceAll(/^\{/, &quot;&quot;).replaceAll(/\}$/, &quot;&quot;)
+ 
+// Build map of UPPERCASE → value
+def map = [:]
+raw.split(/\s*,\s*/).each { pair -&gt;
+    if (pair.contains('=')) {
+        def idx = pair.indexOf('=')
+        def k = pair.substring(0, idx).trim().toUpperCase()
+        def v = pair.substring(idx + 1).trim()
+        map[k] = v
+    }
+}
+ 
+// --------------------------------------------------------
+// 5) EXTRACT DB VALUES (uppercase keys)
+// --------------------------------------------------------
+def dbClientCode = map['CLIENT_CODE']?.trim()
+ 
+// --------------------------------------------------------
+// 6) COMPARE API vs DB
+// --------------------------------------------------------
+def mismatches = []
+ 
+if (apiClientCode != dbClientCode) {
+    mismatches &lt;&lt; &quot;ClientCode : API='${apiClientCode}' vs DB='${dbClientCode}'&quot;
+}
+ 
+ 
+// --------------------------------------------------------
+// 7) FINAL ASSERTION
+// --------------------------------------------------------
+if (!mismatches.isEmpty()) {
+    fail(&quot;Mismatch API vs DB → &quot; + mismatches.join(&quot; | &quot;))
+} else {
+    AssertionResult.setFailure(false)
+    log.info(&quot;DB vs API OK → clientCode=${dbClientCode}&quot;)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 2 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code, loyalty_account_nbr, catalogue_product
+  FROM loyalty_account
+ WHERE entity_id = '1000125757109213'</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">client_code_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion" enabled="true">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">// ========================================================
+//  JSR223 Assertion - Compare API vs DB (Store as String)
+// ========================================================
+ 
+// Failure helper
+def fail = { msg -&gt;
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage(msg)
+    log.error(msg)
+}
+ 
+// --------------------------------------------------------
+// 2) API VALUES
+// --------------------------------------------------------
+//
+def apiClientCode = vars.get('clientCode')?.trim()
+ 
+// --------------------------------------------------------
+// 3) RAW DB VALUE
+// --------------------------------------------------------
+def raw = vars.get('client_code_DB')
+if (!raw) {
+    fail(&quot;La base de données ne retourne aucune valeur (client_code_DB est vide).&quot;)
+    return
+}
+ 
+raw = raw.trim()
+raw = raw.replaceAll(/^\[/, &quot;&quot;).replaceAll(/\]$/, &quot;&quot;)
+raw = raw.replaceAll(/^\{/, &quot;&quot;).replaceAll(/\}$/, &quot;&quot;)
+ 
+// Build map of UPPERCASE → value
+def map = [:]
+raw.split(/\s*,\s*/).each { pair -&gt;
+    if (pair.contains('=')) {
+        def idx = pair.indexOf('=')
+        def k = pair.substring(0, idx).trim().toUpperCase()
+        def v = pair.substring(idx + 1).trim()
+        map[k] = v
+    }
+}
+ 
+// --------------------------------------------------------
+// 5) EXTRACT DB VALUES (uppercase keys)
+// --------------------------------------------------------
+def dbClientCode = map['CLIENT_CODE']?.trim()
+ 
+// --------------------------------------------------------
+// 6) COMPARE API vs DB
+// --------------------------------------------------------
+def mismatches = []
+ 
+if (apiClientCode != dbClientCode) {
+    mismatches &lt;&lt; &quot;ClientCode : API='${apiClientCode}' vs DB='${dbClientCode}'&quot;
+}
+ 
+ 
+// --------------------------------------------------------
+// 7) FINAL ASSERTION
+// --------------------------------------------------------
+if (!mismatches.isEmpty()) {
+    fail(&quot;Mismatch API vs DB → &quot; + mismatches.join(&quot; | &quot;))
+} else {
+    AssertionResult.setFailure(false)
+    log.info(&quot;DB vs API OK → clientCode=${dbClientCode}&quot;)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 2 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code, loyalty_account_nbr, catalogue_product
+  FROM loyalty_account
+ WHERE entity_id = '1000125757109213'</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">loyalty_account_nbr_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion" enabled="true">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">// ========================================================
+//  JSR223 Assertion - Compare API vs DB (Store as String)
+// ========================================================
+ 
+// Failure helper
+def fail = { msg -&gt;
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage(msg)
+    log.error(msg)
+}
+ 
+// --------------------------------------------------------
+// 2) API VALUES
+// --------------------------------------------------------
+//
+def apiLoyaltyAccountNbr = vars.get('loyaltyAccountNbr')?.trim()
+ 
+// --------------------------------------------------------
+// 3) RAW DB VALUE
+// --------------------------------------------------------
+def raw = vars.get('loyalty_account_nbr_DB')
+if (!raw) {
+    fail(&quot;La base de données ne retourne aucune valeur (loyalty_account_nbr_DB est vide).&quot;)
+    return
+}
+ 
+raw = raw.trim()
+raw = raw.replaceAll(/^\[/, &quot;&quot;).replaceAll(/\]$/, &quot;&quot;)
+raw = raw.replaceAll(/^\{/, &quot;&quot;).replaceAll(/\}$/, &quot;&quot;)
+ 
+// Build map of UPPERCASE → value
+def map = [:]
+raw.split(/\s*,\s*/).each { pair -&gt;
+    if (pair.contains('=')) {
+        def idx = pair.indexOf('=')
+        def k = pair.substring(0, idx).trim().toUpperCase()
+        def v = pair.substring(idx + 1).trim()
+        map[k] = v
+    }
+}
+ 
+// --------------------------------------------------------
+// 5) EXTRACT DB VALUES (uppercase keys)
+// --------------------------------------------------------
+def dbLoyaltyAccountNbr = map['LOYALTY_ACCOUNT_NBR']?.trim()
+ 
+// --------------------------------------------------------
+// 6) COMPARE API vs DB
+// --------------------------------------------------------
+def mismatches = []
+ 
+if (apiLoyaltyAccountNbr != dbLoyaltyAccountNbr) {
+    mismatches &lt;&lt; &quot;LoyaltyAccountNbr : API='${apiLoyaltyAccountNbr}' vs DB='${dbLoyaltyAccountNbr}'&quot;
+}
+ 
+ 
+// --------------------------------------------------------
+// 7) FINAL ASSERTION
+// --------------------------------------------------------
+if (!mismatches.isEmpty()) {
+    fail(&quot;Mismatch API vs DB → &quot; + mismatches.join(&quot; | &quot;))
+} else {
+    AssertionResult.setFailure(false)
+    log.info(&quot;DB vs API OK → loyaltyAccountNbr=${dbLoyaltyAccountNbr}&quot;)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <JDBCSampler guiclass="TestBeanGUI" testclass="JDBCSampler" testname="JDBC Request CreateLoyaltyAccount/V3 - Scenario 2 " enabled="true">
+          <stringProp name="dataSource">OracleDB</stringProp>
+          <stringProp name="queryType">Select Statement</stringProp>
+          <stringProp name="query">SELECT client_code, loyalty_account_nbr, catalogue_product
+  FROM loyalty_account
+ WHERE entity_id = '1000125757109213'</stringProp>
+          <stringProp name="queryArguments"/>
+          <stringProp name="queryArgumentsTypes"/>
+          <stringProp name="variableNames"/>
+          <stringProp name="resultVariable">catalogue_product_DB</stringProp>
+          <stringProp name="queryTimeout"/>
+          <stringProp name="resultSetMaxRows"/>
+          <stringProp name="resultSetHandler">Store as String</stringProp>
+        </JDBCSampler>
+        <hashTree>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion" enabled="true">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">// ========================================================
+//  JSR223 Assertion - Compare API vs DB (Store as String)
+// ========================================================
+ 
+// Failure helper
+def fail = { msg -&gt;
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage(msg)
+    log.error(msg)
+}
+ 
+// --------------------------------------------------------
+// 2) API VALUES
+// --------------------------------------------------------
+//
+def apiCatalogLoyaltyProduct = vars.get('catalogLoyaltyProduct')?.trim()
+ 
+// --------------------------------------------------------
+// 3) RAW DB VALUE
+// --------------------------------------------------------
+def raw = vars.get('catalogue_product_DB')
+if (!raw) {
+    fail(&quot;La base de données ne retourne aucune valeur (catalogue_product_DB est vide).&quot;)
+    return
+}
+ 
+raw = raw.trim()
+raw = raw.replaceAll(/^\[/, &quot;&quot;).replaceAll(/\]$/, &quot;&quot;)
+raw = raw.replaceAll(/^\{/, &quot;&quot;).replaceAll(/\}$/, &quot;&quot;)
+ 
+// Build map of UPPERCASE → value
+def map = [:]
+raw.split(/\s*,\s*/).each { pair -&gt;
+    if (pair.contains('=')) {
+        def idx = pair.indexOf('=')
+        def k = pair.substring(0, idx).trim().toUpperCase()
+        def v = pair.substring(idx + 1).trim()
+        map[k] = v
+    }
+}
+ 
+// --------------------------------------------------------
+// 5) EXTRACT DB VALUES (uppercase keys)
+// --------------------------------------------------------
+def dbCatalogLoyaltyProduct = map['CATALOGUE_PRODUCT']?.trim()
+ 
+// --------------------------------------------------------
+// 6) COMPARE API vs DB
+// --------------------------------------------------------
+def mismatches = []
+ 
+if (apiCatalogLoyaltyProduct != dbCatalogLoyaltyProduct) {
+    mismatches &lt;&lt; &quot;CatalogLoyaltyProduct : API='${apiCatalogLoyaltyProduct}' vs DB='${dbCatalogLoyaltyProduct}'&quot;
+}
+ 
+ 
+// --------------------------------------------------------
+// 7) FINAL ASSERTION
+// --------------------------------------------------------
+if (!mismatches.isEmpty()) {
+    fail(&quot;Mismatch API vs DB → &quot; + mismatches.join(&quot; | &quot;))
+} else {
+    AssertionResult.setFailure(false)
+    log.info(&quot;DB vs API OK → catalogLoyaltyProduct=${dbCatalogLoyaltyProduct}&quot;)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+        </hashTree>
+        <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="CreateLoyaltyAccount/V3 - scenario 3" enabled="true">
+          <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+          <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+            <collectionProp name="Arguments.arguments">
+              <elementProp name="" elementType="HTTPArgument">
+                <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                <stringProp name="Argument.value">{
+    &quot;requestInfo&quot;: {
+    &quot;requestDate&quot;: &quot;2026-04-24T17:13:23.006Z&quot;,
+    &quot;requestUID&quot;: &quot;9e62c4b5-9c23-462d-95c0-bc08db919149&quot;,
+    &quot;userID&quot;: &quot;vijay&quot;
+  },
+    &quot;bankCode&quot;: &quot;BNC001&quot;,
+    &quot;clientCode&quot;: &quot;000000000000000397508648&quot;,
+    &quot;accountOwnerType&quot;: &quot;SA&quot;,
+    &quot;accountOwnerId&quot;: &quot;1000125757109213&quot;,
+    &quot;catalogLoyaltyProduct&quot;: &quot;LOYCRE&quot;,
+    &quot;catalogLoyaltyProductVersion&quot;: &quot;1&quot;
+}</stringProp>
+                <stringProp name="Argument.metadata">=</stringProp>
+              </elementProp>
+            </collectionProp>
+          </elementProp>
+          <stringProp name="HTTPSampler.domain">10.80.16.10</stringProp>
+          <stringProp name="HTTPSampler.port">8469</stringProp>
+          <stringProp name="HTTPSampler.protocol">https</stringProp>
+          <stringProp name="HTTPSampler.contentEncoding">UTF-8</stringProp>
+          <stringProp name="HTTPSampler.path">/PowerCardConnectApi/jaxws/CreateLoyaltyAccount/V3</stringProp>
+          <stringProp name="HTTPSampler.method">POST</stringProp>
+          <boolProp name="HTTPSampler.follow_redirects">false</boolProp>
+          <boolProp name="HTTPSampler.auto_redirects">true</boolProp>
+          <boolProp name="HTTPSampler.use_keepalive">true</boolProp>
+          <boolProp name="HTTPSampler.DO_MULTIPART_POST">false</boolProp>
+          <stringProp name="HTTPSampler.embedded_url_re"/>
+          <stringProp name="HTTPSampler.connect_timeout"/>
+          <stringProp name="HTTPSampler.response_timeout"/>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="HTTP Header Manager" enabled="true">
+            <collectionProp name="HeaderManager.headers">
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Content-Type</stringProp>
+                <stringProp name="Header.value">application/json</stringProp>
+              </elementProp>
+              <elementProp name="" elementType="Header">
+                <stringProp name="Header.name">Authorization</stringProp>
+                <stringProp name="Header.value">Bearer ${tokenNumber}</stringProp>
+              </elementProp>
+            </collectionProp>
+          </HeaderManager>
+          <hashTree/>
+          <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="JSON Extractor">
+            <stringProp name="JSONPostProcessor.referenceNames">resultID</stringProp>
+            <stringProp name="JSONPostProcessor.jsonPathExprs">$.responseInfo.resultID</stringProp>
+            <stringProp name="JSONPostProcessor.match_numbers">1</stringProp>
+            <stringProp name="Scope.variable">Token</stringProp>
+            <stringProp name="JSONPostProcessor.defaultValues">NOT_FOUND</stringProp>
+            <boolProp name="JSONPostProcessor.compute_concat">true</boolProp>
+          </JSONPostProcessor>
+          <hashTree/>
+          <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="JSR223 Assertion">
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="filename"/>
+            <stringProp name="parameters"/>
+            <stringProp name="script">def resultID = vars.get(&quot;resultID&quot;)
+
+if (resultID == &quot;SystemError&quot;) {
+	prev.setSucessful(true)
+}</stringProp>
+            <stringProp name="scriptLanguage">groovy</stringProp>
+          </JSR223Assertion>
+          <hashTree/>
+          <ConstantTimer guiclass="ConstantTimerGui" testclass="ConstantTimer" testname="Constant Timer" enabled="true">
+            <stringProp name="ConstantTimer.delay">4000</stringProp>
+          </ConstantTimer>
+          <hashTree/>
+        </hashTree>
+        <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="true">
+          <boolProp name="ResultCollector.error_logging">false</boolProp>
+          <objProp>
+            <name>saveConfig</name>
+            <value class="SampleSaveConfiguration">
+              <time>true</time>
+              <latency>true</latency>
+              <timestamp>true</timestamp>
+              <success>true</success>
+              <label>true</label>
+              <code>true</code>
+              <message>true</message>
+              <threadName>true</threadName>
+              <dataType>true</dataType>
+              <encoding>false</encoding>
+              <assertions>true</assertions>
+              <subresults>true</subresults>
+              <responseData>true</responseData>
+              <samplerData>true</samplerData>
+              <xml>false</xml>
+              <fieldNames>true</fieldNames>
+              <responseHeaders>true</responseHeaders>
+              <requestHeaders>true</requestHeaders>
+              <responseDataOnError>true</responseDataOnError>
+              <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+              <assertionsResultsToSave>0</assertionsResultsToSave>
+              <bytes>true</bytes>
+              <sentBytes>true</sentBytes>
+              <url>true</url>
+              <threadCounts>true</threadCounts>
+              <idleTime>true</idleTime>
+              <connectTime>true</connectTime>
+            </value>
+          </objProp>
+          <stringProp name="filename"/>
+        </ResultCollector>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
